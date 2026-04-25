@@ -1,0 +1,106 @@
+@model GameDetailJuego
+@{
+    ViewData["Title"] = Model.name;
+    var plataformas = Model.platforms?
+        .Where(item => !string.IsNullOrWhiteSpace(item.platform?.name))
+        .Select(item => item.platform.name)
+        .Distinct()
+        .ToList() ?? new List<string>();
+    var generos = Model.genres?
+        .Where(genero => !string.IsNullOrWhiteSpace(genero.name))
+        .Select(genero => genero.name)
+        .ToList() ?? new List<string>();
+    var desarrolladores = Model.developers?
+        .Where(developer => !string.IsNullOrWhiteSpace(developer.name))
+        .Select(developer => developer.name)
+        .ToList() ?? new List<string>();
+    var publishers = Model.publishers?
+        .Where(publisher => !string.IsNullOrWhiteSpace(publisher.name))
+        .Select(publisher => publisher.name)
+        .ToList() ?? new List<string>();
+}
+
+<article class="game-detail">
+    <a class="detail-back" asp-action="Index">Volver al inicio</a>
+
+    <section class="detail-hero">
+        @if (!string.IsNullOrWhiteSpace(Model.background_image))
+        {
+            <img src="@Model.background_image" alt="@Model.name" />
+        }
+        <div class="detail-hero-content">
+            <span class="search-kicker">Ficha del juego</span>
+            <h1>@Model.name</h1>
+            @if (!string.IsNullOrWhiteSpace(Model.released))
+            {
+                <p>Fecha de lanzamiento: @Model.released</p>
+            }
+        </div>
+    </section>
+
+    <section class="detail-layout">
+        <div class="detail-description">
+            <h2>Sinopsis</h2>
+            @if (!string.IsNullOrWhiteSpace(Model.description_es))
+            {
+                <p>@Model.description_es</p>
+                <small>Traduccion automatica al espanol.</small>
+            }
+            else if (!string.IsNullOrWhiteSpace(Model.description_raw))
+            {
+                <p>@Model.description_raw</p>
+            }
+            else
+            {
+                <p>No hay sinopsis disponible para este juego.</p>
+            }
+        </div>
+
+        <aside class="detail-meta" aria-label="Informacion del juego">
+            <div>
+                <span>Rating</span>
+                <strong>@(Model.rating?.ToString("0.0") ?? "N/D")</strong>
+            </div>
+            <div>
+                <span>Metacritic</span>
+                <strong>@(Model.metacritic?.ToString() ?? "N/D")</strong>
+            </div>
+            <div>
+                <span>Tiempo medio</span>
+                <strong>@(Model.playtime.HasValue ? $"{Model.playtime} h" : "N/D")</strong>
+            </div>
+            @if (generos.Any())
+            {
+                <div class="detail-chip-group">
+                    <span>Generos</span>
+                    <p>@string.Join(", ", generos)</p>
+                </div>
+            }
+            @if (plataformas.Any())
+            {
+                <div class="detail-chip-group">
+                    <span>Plataformas</span>
+                    <p>@string.Join(", ", plataformas)</p>
+                </div>
+            }
+            @if (desarrolladores.Any())
+            {
+                <div class="detail-chip-group">
+                    <span>Desarrollador</span>
+                    <p>@string.Join(", ", desarrolladores)</p>
+                </div>
+            }
+            @if (publishers.Any())
+            {
+                <div class="detail-chip-group">
+                    <span>Publisher</span>
+                    <p>@string.Join(", ", publishers)</p>
+                </div>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.website))
+            {
+                <a class="detail-link" href="@Model.website" target="_blank" rel="noopener noreferrer">Sitio oficial</a>
+            }
+        </aside>
+    </section>
+</article>

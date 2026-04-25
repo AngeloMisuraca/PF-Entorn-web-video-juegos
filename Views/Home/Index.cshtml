@@ -1,0 +1,180 @@
+@model DatosApiViewModel
+@{
+    ViewData["Title"] = "Inicio";
+    var juegosBanner = Model.games.results
+        .Where(game => !string.IsNullOrWhiteSpace(game.background_image))
+        .Take(5)
+        .ToList();
+    var hayBusqueda = Model.plataformaId.HasValue ||
+        Model.generoId.HasValue ||
+        !string.IsNullOrWhiteSpace(Model.nombreConsola) ||
+        !string.IsNullOrWhiteSpace(Model.nombreGenero) ||
+        !string.IsNullOrWhiteSpace(Model.nombreJuego);
+    var juegosDestacados = Model.games.results
+        .Where(game => !string.IsNullOrWhiteSpace(game.background_image))
+        .Take(6)
+        .ToList();
+}
+
+<section class="banner-principal mb-4">
+    @if (juegosBanner.Any())
+    {
+        <div id="bannerJuegos" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                @for (var i = 0; i < juegosBanner.Count; i++)
+                {
+                    <button type="button" data-bs-target="#bannerJuegos" data-bs-slide-to="@i" class="@(i == 0 ? "active" : "")" aria-current="@(i == 0 ? "true" : "false")" aria-label="Juego @(i + 1)"></button>
+                }
+            </div>
+            <div class="carousel-inner">
+                @for (var i = 0; i < juegosBanner.Count; i++)
+                {
+                    var game = juegosBanner[i];
+                    <div class="carousel-item @(i == 0 ? "active" : "")">
+                        <img src="@game.background_image" class="d-block w-100 banner-imagen" alt="@game.name" />
+                        <div class="carousel-caption">
+                            <h1>@game.name</h1>
+                            <p>Videojuegos, generos y plataformas desde RAWG</p>
+                        </div>
+                    </div>
+                }
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#bannerJuegos" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#bannerJuegos" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Siguiente</span>
+            </button>
+        </div>
+    }
+</section>
+
+<div class="home-layout">
+    <aside class="home-aside home-aside-left" aria-label="Listas de consolas y generos">
+        <section id="consolas" class="aside-panel">
+            <div class="aside-heading">
+                <span>Consolas</span>
+                <strong>@Model.plataformas.results.Count()</strong>
+            </div>
+            <div class="aside-list aside-list-scroll">
+                @foreach (var consola in Model.plataformas.results)
+                {
+                    <a class="aside-chip @(Model.plataformaId == consola.id ? "is-active" : "")"
+                       asp-action="Index"
+                       asp-route-plataformaId="@consola.id"
+                       asp-fragment="buscar">@consola.name</a>
+                }
+            </div>
+        </section>
+
+        <section id="generos" class="aside-panel">
+            <div class="aside-heading">
+                <span>Generos</span>
+                <strong>@Model.generos.results.Count()</strong>
+            </div>
+            <div class="aside-list aside-list-scroll">
+                @foreach (var genero in Model.generos.results)
+                {
+                    <a class="aside-chip @(Model.generoId == genero.id ? "is-active" : "")"
+                       asp-action="Index"
+                       asp-route-generoId="@genero.id"
+                       asp-fragment="buscar">@genero.name</a>
+                }
+            </div>
+        </section>
+    </aside>
+
+    <section class="home-main" aria-label="Contenido principal">
+        <section id="buscar" class="search-panel">
+            <form asp-action="Index" method="get" class="search-form">
+                <div class="search-field">
+                    <label for="nombreConsola">Consola</label>
+                    <input id="nombreConsola" name="nombreConsola" value="@Model.nombreConsola" placeholder="PlayStation, Xbox, PC..." />
+                </div>
+                <div class="search-field">
+                    <label for="nombreGenero">Genero</label>
+                    <input id="nombreGenero" name="nombreGenero" value="@Model.nombreGenero" placeholder="Accion, aventura..." />
+                </div>
+                <div class="search-field">
+                    <label for="nombreJuego">Juego</label>
+                    <input id="nombreJuego" name="nombreJuego" value="@Model.nombreJuego" placeholder="Nombre del juego" />
+                </div>
+                <button class="search-button" type="submit">
+                    Buscar
+                </button>
+            </form>
+
+            @if (hayBusqueda)
+            {
+                <div class="search-results">
+                    <div class="results-heading">
+                        <h2>Resultados de busqueda</h2>
+                    </div>
+                    @if (Model.busqueda.Any())
+                    {
+                        <ul>
+                            @foreach (var juego in Model.busqueda)
+                            {
+                                <li>
+                                    <a class="result-card" asp-action="Details" asp-route-id="@juego.id">
+                                        @if (!string.IsNullOrWhiteSpace(juego.background_image))
+                                        {
+                                            <img src="@juego.background_image" alt="@juego.name" />
+                                        }
+                                        else
+                                        {
+                                            <div class="result-card-placeholder" aria-hidden="true"></div>
+                                        }
+                                        <h3>@juego.name</h3>
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <p>No se encontraron coincidencias.</p>
+                    }
+                </div>
+            }
+        </section>
+
+        @if (!hayBusqueda && juegosDestacados.Any())
+        {
+            <section class="featured-games" aria-labelledby="juegosDestacadosTitulo">
+                <div class="featured-heading">
+                    <h2 id="juegosDestacadosTitulo">Juegos destacados</h2>
+                </div>
+                <div class="featured-grid">
+                    @foreach (var juego in juegosDestacados)
+                    {
+                        <a class="result-card" asp-action="Details" asp-route-id="@juego.id">
+                            <img src="@juego.background_image" alt="@juego.name" />
+                            <h3>@juego.name</h3>
+                        </a>
+                    }
+                </div>
+            </section>
+        }
+    </section>
+
+    <aside class="home-aside home-aside-right" aria-label="Lista de juegos">
+        <section id="juegos" class="aside-panel">
+            <div class="aside-heading">
+                <span>Juegos</span>
+                <strong>@Model.games.results.Count()</strong>
+            </div>
+            <div class="aside-list aside-list-games">
+                @foreach (var game in Model.games.results)
+                {
+                    if (game.name != null)
+                    {
+                        <a class="aside-chip" asp-action="Details" asp-route-id="@game.id">@game.name</a>
+                    }
+                }
+            </div>
+        </section>
+    </aside>
+</div>
