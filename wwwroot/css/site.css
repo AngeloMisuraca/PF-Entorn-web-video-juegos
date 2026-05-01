@@ -71,7 +71,7 @@ body {
 .brand-stack:hover img {
   opacity: .92;
   transform: translate(-50%, -50%) scale(1.04);
-  filter: drop-shadow(0 0 14px rgba(34, 211, 238, .5));
+  filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.514));
 }
 
 .navbar-zona {
