@@ -1,23 +1,76 @@
 @model GameDetailJuego
 @{
     ViewData["Title"] = Model.name;
-    var plataformas = Model.platforms?
-        .Where(item => !string.IsNullOrWhiteSpace(item.platform?.name))
-        .Select(item => item.platform.name)
-        .Distinct()
-        .ToList() ?? new List<string>();
-    var generos = Model.genres?
-        .Where(genero => !string.IsNullOrWhiteSpace(genero.name))
-        .Select(genero => genero.name)
-        .ToList() ?? new List<string>();
-    var desarrolladores = Model.developers?
-        .Where(developer => !string.IsNullOrWhiteSpace(developer.name))
-        .Select(developer => developer.name)
-        .ToList() ?? new List<string>();
-    var publishers = Model.publishers?
-        .Where(publisher => !string.IsNullOrWhiteSpace(publisher.name))
-        .Select(publisher => publisher.name)
-        .ToList() ?? new List<string>();
+    var plataformas = new List<string>();
+    var generos = new List<string>();
+    var desarrolladores = new List<string>();
+    var publishers = new List<string>();
+
+    if (Model.platforms != null)
+    {
+        foreach (var item in Model.platforms)
+        {
+            if (item.platform != null && !string.IsNullOrWhiteSpace(item.platform.name))
+            {
+                if (!plataformas.Contains(item.platform.name))
+                {
+                    plataformas.Add(item.platform.name);
+                }
+            }
+        }
+    }
+
+    if (Model.genres != null)
+    {
+        foreach (var genero in Model.genres)
+        {
+            if (!string.IsNullOrWhiteSpace(genero.name))
+            {
+                generos.Add(genero.name);
+            }
+        }
+    }
+
+    if (Model.developers != null)
+    {
+        foreach (var developer in Model.developers)
+        {
+            if (!string.IsNullOrWhiteSpace(developer.name))
+            {
+                desarrolladores.Add(developer.name);
+            }
+        }
+    }
+
+    if (Model.publishers != null)
+    {
+        foreach (var publisher in Model.publishers)
+        {
+            if (!string.IsNullOrWhiteSpace(publisher.name))
+            {
+                publishers.Add(publisher.name);
+            }
+        }
+    }
+
+    var ratingTexto = "N/D";
+    var metacriticTexto = "N/D";
+    var tiempoMedioTexto = "N/D";
+
+    if (Model.rating.HasValue)
+    {
+        ratingTexto = Model.rating.Value.ToString("0.0");
+    }
+
+    if (Model.metacritic.HasValue)
+    {
+        metacriticTexto = Model.metacritic.Value.ToString();
+    }
+
+    if (Model.playtime.HasValue)
+    {
+        tiempoMedioTexto = $"{Model.playtime.Value} h";
+    }
 }
 
 <article class="game-detail">
@@ -59,15 +112,15 @@
         <aside class="detail-meta" aria-label="Informacion del juego">
             <div>
                 <span>Rating</span>
-                <strong>@(Model.rating?.ToString("0.0") ?? "N/D")</strong>
+                <strong>@ratingTexto</strong>
             </div>
             <div>
                 <span>Metacritic</span>
-                <strong>@(Model.metacritic?.ToString() ?? "N/D")</strong>
+                <strong>@metacriticTexto</strong>
             </div>
             <div>
                 <span>Tiempo medio</span>
-                <strong>@(Model.playtime.HasValue ? $"{Model.playtime} h" : "N/D")</strong>
+                <strong>@tiempoMedioTexto</strong>
             </div>
             @if (generos.Any())
             {

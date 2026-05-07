@@ -52,7 +52,7 @@ public class PlatformJuego
     public string slug { get; set; }
     public object image { get; set; }
     public object year_end { get; set; }
-    public int? year_start { get; set; }
+    public Nullable<int> year_start { get; set; }
     public int games_count { get; set; }
     public string image_background { get; set; }
 }
@@ -92,7 +92,7 @@ public class ResultJuego
     public int reviews_text_count { get; set; }
     public int added { get; set; }
     public AddedByStatusJuego added_by_status { get; set; }
-    public int? metacritic { get; set; }
+    public Nullable<int> metacritic { get; set; }
     public int playtime { get; set; }
     public int suggestions_count { get; set; }
     public DateTime updated { get; set; }
@@ -181,10 +181,10 @@ public class GameDetailJuego
     public string description_es { get; set; }
     public string background_image { get; set; }
     public string released { get; set; }
-    public double? rating { get; set; }
-    public int? rating_top { get; set; }
-    public int? metacritic { get; set; }
-    public int? playtime { get; set; }
+    public Nullable<double> rating { get; set; }
+    public Nullable<int> rating_top { get; set; }
+    public Nullable<int> metacritic { get; set; }
+    public Nullable<int> playtime { get; set; }
     public string website { get; set; }
     public List<PlatformWrapperJuego> platforms { get; set; }
     public List<GenreJuego> genres { get; set; }

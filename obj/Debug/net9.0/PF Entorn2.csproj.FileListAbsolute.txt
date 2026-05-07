@@ -11,7 +11,6 @@ C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\bin\Debug\net9.0\appse
 C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\bin\Debug\net9.0\appsettings.json
 C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\bin\Debug\net9.0\PF Entorn2.staticwebassets.runtime.json
 C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\bin\Debug\net9.0\PF Entorn2.staticwebassets.endpoints.json
-C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\bin\Debug\net9.0\PF Entorn2.exe
 C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\bin\Debug\net9.0\PF Entorn2.deps.json
 C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\bin\Debug\net9.0\PF Entorn2.runtimeconfig.json
 C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\bin\Debug\net9.0\PF Entorn2.dll
@@ -23,7 +22,6 @@ C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\obj\Debug\net9.0\rjsmc
 C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\obj\Debug\net9.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
 C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\obj\Debug\net9.0\scopedcss\bundle\PF Entorn2.styles.css
 C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\obj\Debug\net9.0\scopedcss\projectbundle\PF Entorn2.bundle.scp.css
-C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\obj\Debug\net9.0\compressed\l8ppo8hlpz-61n19gt1b8.gz
 C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\obj\Debug\net9.0\compressed\uiubafnij2-bqjiyaj88i.gz
 C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\obj\Debug\net9.0\compressed\7ylzj82ht9-c2jlpeoesf.gz
 C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\obj\Debug\net9.0\compressed\cybe95o8pl-erw9l3u2r3.gz
@@ -110,4 +108,7 @@ C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\.build-check\PF Entorn
 C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\.build-check\PF Entorn2.pdb
 C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\.build-check\Newtonsoft.Json.dll
 C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\obj\Debug\net9.0\compressed\sxitmxc464-mqsfiubwjd.gz
-C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\obj\Debug\net9.0\compressed\iqe7w3rg2v-tnd2qtf8lx.gz
+C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\obj\Debug\net9.0\PF Entorn2.sourcelink.json
+C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\obj\Debug\net9.0\compressed\l8ppo8hlpz-5q9yj9zutl.gz
+C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\bin\Debug\net9.0\PF Entorn2.exe
+C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\obj\Debug\net9.0\compressed\iqe7w3rg2v-i1eo1ir3z2.gz

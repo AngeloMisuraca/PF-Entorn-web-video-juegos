@@ -23,14 +23,30 @@
             <div class="carousel-indicators">
                 @for (var i = 0; i < juegosBanner.Count; i++)
                 {
-                    <button type="button" data-bs-target="#bannerJuegos" data-bs-slide-to="@i" class="@(i == 0 ? "active" : "")" aria-current="@(i == 0 ? "true" : "false")" aria-label="Juego @(i + 1)"></button>
+                    var indicadorClase = string.Empty;
+                    var indicadorActual = "false";
+
+                    if (i == 0)
+                    {
+                        indicadorClase = "active";
+                        indicadorActual = "true";
+                    }
+
+                    <button type="button" data-bs-target="#bannerJuegos" data-bs-slide-to="@i" class="@indicadorClase" aria-current="@indicadorActual" aria-label="Juego @(i + 1)"></button>
                 }
             </div>
             <div class="carousel-inner">
                 @for (var i = 0; i < juegosBanner.Count; i++)
                 {
                     var game = juegosBanner[i];
-                    <div class="carousel-item @(i == 0 ? "active" : "")">
+                    var itemClase = "carousel-item";
+
+                    if (i == 0)
+                    {
+                        itemClase = "carousel-item active";
+                    }
+
+                    <div class="@itemClase">
                         <a class="banner-link" asp-action="Details" asp-route-id="@game.id" aria-label="Ver ficha de @game.name">
                             <img src="@game.background_image" class="d-block w-100 banner-imagen" alt="@game.name" />
                             <div class="carousel-caption">
@@ -63,7 +79,14 @@
             <div class="aside-list aside-list-scroll">
                 @foreach (var consola in Model.plataformas.results)
                 {
-                    <a class="aside-chip @(Model.plataformaId == consola.id ? "is-active" : "")"
+                    var claseConsola = "aside-chip";
+
+                    if (Model.plataformaId == consola.id)
+                    {
+                        claseConsola = "aside-chip is-active";
+                    }
+
+                    <a class="@claseConsola"
                        asp-action="Index"
                        asp-route-plataformaId="@consola.id"
                        asp-fragment="buscar">@consola.name</a>
@@ -79,7 +102,14 @@
             <div class="aside-list aside-list-scroll">
                 @foreach (var genero in Model.generos.results)
                 {
-                    <a class="aside-chip @(Model.generoId == genero.id ? "is-active" : "")"
+                    var claseGenero = "aside-chip";
+
+                    if (Model.generoId == genero.id)
+                    {
+                        claseGenero = "aside-chip is-active";
+                    }
+
+                    <a class="@claseGenero"
                        asp-action="Index"
                        asp-route-generoId="@genero.id"
                        asp-fragment="buscar">@genero.name</a>

@@ -10,6 +10,6 @@ public class DatosApiViewModel
     public string nombreConsola { get; set; } = string.Empty;
     public string nombreGenero { get; set; } = string.Empty;
     public string nombreJuego { get; set; } = string.Empty;
-    public int? plataformaId { get; set; }
-    public int? generoId { get; set; }
+    public Nullable<int> plataformaId { get; set; }
+    public Nullable<int> generoId { get; set; }
 }

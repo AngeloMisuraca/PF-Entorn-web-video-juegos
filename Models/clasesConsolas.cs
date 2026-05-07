@@ -45,7 +45,7 @@ public class Result
     public int ratings_count { get; set; }
     public string reviews_text_count { get; set; }
     public int added { get; set; }
-    public int? metacritic { get; set; }
+    public Nullable<int> metacritic { get; set; }
     public int playtime { get; set; }
     public int suggestions_count { get; set; }
     public DateTime updated { get; set; }

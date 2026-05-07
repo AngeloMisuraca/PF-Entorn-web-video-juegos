@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PF Entorn2")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6f9b1f400b876712e16c13346d697f29a265a19e")]
 [assembly: System.Reflection.AssemblyProductAttribute("PF Entorn2")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PF Entorn2")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

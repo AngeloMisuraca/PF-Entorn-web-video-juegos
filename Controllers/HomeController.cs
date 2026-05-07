@@ -24,19 +24,71 @@ public class HomeController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Index(string nombreConsola, string nombreGenero, string nombreJuego, int? plataformaId, int? generoId)
+    public async Task<IActionResult> Index(string nombreConsola, string nombreGenero, string nombreJuego, Nullable<int> plataformaId, Nullable<int> generoId)
     {
         var modelo = await CargarDatosApi(plataformaId, generoId);
 
         modelo.plataformaId = plataformaId;
         modelo.generoId = generoId;
-        modelo.nombreConsola = plataformaId.HasValue
-            ? modelo.plataformas.results.FirstOrDefault(plataforma => plataforma.id == plataformaId)?.name ?? string.Empty
-            : nombreConsola ?? string.Empty;
-        modelo.nombreGenero = generoId.HasValue
-            ? modelo.generos.results.FirstOrDefault(genero => genero.id == generoId)?.name ?? string.Empty
-            : nombreGenero ?? string.Empty;
-        modelo.nombreJuego = nombreJuego ?? string.Empty;
+
+        if (plataformaId.HasValue)
+        {
+            var plataformaSeleccionada = modelo.plataformas.results.FirstOrDefault(plataforma => plataforma.id == plataformaId);
+
+            if (plataformaSeleccionada != null)
+            {
+                modelo.nombreConsola = plataformaSeleccionada.name;
+            }
+            else
+            {
+                modelo.nombreConsola = string.Empty;
+            }
+        }
+        else
+        {
+            if (!string.IsNullOrWhiteSpace(nombreConsola))
+            {
+                modelo.nombreConsola = nombreConsola;
+            }
+            else
+            {
+                modelo.nombreConsola = string.Empty;
+            }
+        }
+
+        if (generoId.HasValue)
+        {
+            var generoSeleccionado = modelo.generos.results.FirstOrDefault(genero => genero.id == generoId);
+
+            if (generoSeleccionado != null)
+            {
+                modelo.nombreGenero = generoSeleccionado.name;
+            }
+            else
+            {
+                modelo.nombreGenero = string.Empty;
+            }
+        }
+        else
+        {
+            if (!string.IsNullOrWhiteSpace(nombreGenero))
+            {
+                modelo.nombreGenero = nombreGenero;
+            }
+            else
+            {
+                modelo.nombreGenero = string.Empty;
+            }
+        }
+
+        if (!string.IsNullOrWhiteSpace(nombreJuego))
+        {
+            modelo.nombreJuego = nombreJuego;
+        }
+        else
+        {
+            modelo.nombreJuego = string.Empty;
+        }
 
         if (modelo.plataformaId.HasValue ||
             modelo.generoId.HasValue ||
@@ -52,7 +104,7 @@ public class HomeController : Controller
 
     [HttpPost]
     [ActionName("Index")]
-    public IActionResult IndexPost(string nombreConsola, string nombreGenero, string nombreJuego, int? plataformaId, int? generoId)
+    public IActionResult IndexPost(string nombreConsola, string nombreGenero, string nombreJuego, Nullable<int> plataformaId, Nullable<int> generoId)
     {
         return RedirectToAction(nameof(Index), new
         {
@@ -87,10 +139,17 @@ public class HomeController : Controller
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        var requestId = HttpContext.TraceIdentifier;
+
+        if (Activity.Current != null && !string.IsNullOrWhiteSpace(Activity.Current.Id))
+        {
+            requestId = Activity.Current.Id;
+        }
+
+        return View(new ErrorViewModel { RequestId = requestId });
     }
 
-    private async Task<DatosApiViewModel> CargarDatosApi(int? plataformaId = null, int? generoId = null)
+    private async Task<DatosApiViewModel> CargarDatosApi(Nullable<int> plataformaId = null, Nullable<int> generoId = null)
     {
         string url = $"https://api.rawg.io/api/platforms?key={RawgApiKey}";
         string url2 = $"https://api.rawg.io/api/genres?key={RawgApiKey}";
@@ -133,20 +192,72 @@ public class HomeController : Controller
     {
         foreach (var juego in modelo.games.results)
         {
-            var coincideJuego = string.IsNullOrWhiteSpace(modelo.nombreJuego) ||
-                juego.name?.Contains(modelo.nombreJuego, StringComparison.OrdinalIgnoreCase) == true;
+            var coincideJuego = false;
 
-            var coincideConsola = modelo.plataformaId.HasValue ||
-                string.IsNullOrWhiteSpace(modelo.nombreConsola) ||
-                juego.parent_platforms?.Any(consola =>
-                    consola.platform.name?.Contains(modelo.nombreConsola, StringComparison.OrdinalIgnoreCase) == true) == true ||
-                juego.platforms?.Any(consola =>
-                    consola.platform.name?.Contains(modelo.nombreConsola, StringComparison.OrdinalIgnoreCase) == true) == true;
+            if (string.IsNullOrWhiteSpace(modelo.nombreJuego))
+            {
+                coincideJuego = true;
+            }
+            else if (!string.IsNullOrWhiteSpace(juego.name))
+            {
+                coincideJuego = juego.name.Contains(modelo.nombreJuego, StringComparison.OrdinalIgnoreCase);
+            }
 
-            var coincideGenero = modelo.generoId.HasValue ||
-                string.IsNullOrWhiteSpace(modelo.nombreGenero) ||
-                juego.genres?.Any(genero =>
-                    genero.name?.Contains(modelo.nombreGenero, StringComparison.OrdinalIgnoreCase) == true) == true;
+            var coincideConsola = false;
+
+            if (modelo.plataformaId.HasValue || string.IsNullOrWhiteSpace(modelo.nombreConsola))
+            {
+                coincideConsola = true;
+            }
+            else
+            {
+                if (juego.parent_platforms != null)
+                {
+                    foreach (var consola in juego.parent_platforms)
+                    {
+                        if (consola.platform != null &&
+                            !string.IsNullOrWhiteSpace(consola.platform.name) &&
+                            consola.platform.name.Contains(modelo.nombreConsola, StringComparison.OrdinalIgnoreCase))
+                        {
+                            coincideConsola = true;
+                            break;
+                        }
+                    }
+                }
+
+                if (!coincideConsola && juego.platforms != null)
+                {
+                    foreach (var consola in juego.platforms)
+                    {
+                        if (consola.platform != null &&
+                            !string.IsNullOrWhiteSpace(consola.platform.name) &&
+                            consola.platform.name.Contains(modelo.nombreConsola, StringComparison.OrdinalIgnoreCase))
+                        {
+                            coincideConsola = true;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            var coincideGenero = false;
+
+            if (modelo.generoId.HasValue || string.IsNullOrWhiteSpace(modelo.nombreGenero))
+            {
+                coincideGenero = true;
+            }
+            else if (juego.genres != null)
+            {
+                foreach (var genero in juego.genres)
+                {
+                    if (!string.IsNullOrWhiteSpace(genero.name) &&
+                        genero.name.Contains(modelo.nombreGenero, StringComparison.OrdinalIgnoreCase))
+                    {
+                        coincideGenero = true;
+                        break;
+                    }
+                }
+            }
 
             if (coincideJuego && coincideConsola && coincideGenero)
             {
@@ -155,11 +266,12 @@ public class HomeController : Controller
         }
     }
 
-    private async Task<GameDetailJuego?> CargarDetalleJuego(int id)
+    private async Task<GameDetailJuego> CargarDetalleJuego(int id)
     {
         string url = $"https://api.rawg.io/api/games/{id}?key={RawgApiKey}";
         string jsonResponse = await _httpClient.GetStringAsync(url);
-        return JsonConvert.DeserializeObject<GameDetailJuego>(jsonResponse);
+        var detalle = JsonConvert.DeserializeObject<GameDetailJuego>(jsonResponse);
+        return detalle!;
     }
 
     private async Task<string> TraducirDescripcion(int juegoId, string descripcion)
@@ -182,16 +294,28 @@ public class HomeController : Controller
         try
         {
             var limiteCaracteres = _configuration.GetValue("Translation:MaxCharacters", 3500);
-            var texto = descripcion.Length > limiteCaracteres
-                ? descripcion[..limiteCaracteres]
-                : descripcion;
+            var texto = descripcion;
+
+            if (descripcion.Length > limiteCaracteres)
+            {
+                texto = descripcion[..limiteCaracteres];
+            }
+
             var segmentos = DividirParaTraduccion(texto);
             var traducciones = new List<string>();
 
             foreach (var segmento in segmentos)
             {
                 var traduccion = await TraducirSegmento(segmento);
-                traducciones.Add(string.IsNullOrWhiteSpace(traduccion) ? segmento : traduccion);
+
+                if (string.IsNullOrWhiteSpace(traduccion))
+                {
+                    traducciones.Add(segmento);
+                }
+                else
+                {
+                    traducciones.Add(traduccion);
+                }
             }
 
             var resultado = string.Join(" ", traducciones).Trim();
@@ -212,7 +336,15 @@ public class HomeController : Controller
             "&langpair=en%7Ces";
         var jsonResponse = await _httpClient.GetStringAsync(url);
         var respuesta = JsonConvert.DeserializeObject<MyMemoryTranslationResponse>(jsonResponse);
-        return respuesta?.responseData?.translatedText ?? texto;
+
+        if (respuesta != null &&
+            respuesta.responseData != null &&
+            !string.IsNullOrWhiteSpace(respuesta.responseData.translatedText))
+        {
+            return respuesta.responseData.translatedText;
+        }
+
+        return texto;
     }
 
     private static List<string> DividirParaTraduccion(string texto)
@@ -225,7 +357,12 @@ public class HomeController : Controller
 
         foreach (var frase in frases)
         {
-            var candidato = actual.Length == 0 ? frase.Trim() : $"{actual} {frase.Trim()}";
+            var candidato = frase.Trim();
+
+            if (actual.Length > 0)
+            {
+                candidato = $"{actual} {frase.Trim()}";
+            }
 
             if (Encoding.UTF8.GetByteCount(candidato) <= bytesMaximos)
             {
@@ -265,7 +402,12 @@ public class HomeController : Controller
 
         foreach (var palabra in palabras)
         {
-            var candidato = actual.Length == 0 ? palabra : $"{actual} {palabra}";
+            var candidato = palabra;
+
+            if (actual.Length > 0)
+            {
+                candidato = $"{actual} {palabra}";
+            }
 
             if (Encoding.UTF8.GetByteCount(candidato) <= bytesMaximos)
             {
