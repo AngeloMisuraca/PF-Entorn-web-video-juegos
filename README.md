@@ -2,7 +2,7 @@
 
 InfoGames es una aplicacion web MVC desarrollada con C# y .NET que permite explorar videojuegos, plataformas y generos usando datos de servicios web externos.
 
-El proyecto consume principalmente la API de RAWG para obtener videojuegos, consolas, generos, imagenes, fichas de detalle y sinopsis. Tambien integra una API de traduccion para mostrar la sinopsis de los juegos en espanol cuando se abre la ficha de detalle.
+El proyecto consume principalmente la API de RAWG para obtener videojuegos, consolas, generos, imagenes, fichas de detalle y sinopsis. Tambien integra una API de traduccion para mostrar la sinopsis de los juegos en español cuando se abre la ficha de detalle.
 
 ## Justificacion y motivacion
 
@@ -104,7 +104,7 @@ https://api.rawg.io/api/games/{id}
 
 ### MyMemory Translation API
 
-MyMemory se usa como segundo servicio web para traducir la sinopsis del ingles al espanol.
+MyMemory se usa como segundo servicio web para traducir la sinopsis del ingles al español.
 
 La traduccion se aplica en la ficha de detalle del juego. Si la API de traduccion falla, la aplicacion mantiene la sinopsis original para evitar errores en la web.
 

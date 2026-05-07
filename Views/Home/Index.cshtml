@@ -1,25 +1,34 @@
 @model DatosApiViewModel
 @{
+    @* Titulo de la pagina principal. *@
     ViewData["Title"] = "Inicio";
+
+    @* Juegos con imagen para el carrusel principal. Se toman solo los primeros 5. *@
     var juegosBanner = Model.games.results
         .Where(game => !string.IsNullOrWhiteSpace(game.background_image))
         .Take(5)
         .ToList();
+
+    @* Indica si el usuario ha aplicado algun filtro o busqueda. *@
     var hayBusqueda = Model.plataformaId.HasValue ||
         Model.generoId.HasValue ||
         !string.IsNullOrWhiteSpace(Model.nombreConsola) ||
         !string.IsNullOrWhiteSpace(Model.nombreGenero) ||
         !string.IsNullOrWhiteSpace(Model.nombreJuego);
+
+    @* Juegos destacados que se muestran cuando no hay busqueda activa. *@
     var juegosDestacados = Model.games.results
         .Where(game => !string.IsNullOrWhiteSpace(game.background_image))
         .Take(6)
         .ToList();
 }
 
+@* Banner principal con carrusel de juegos obtenidos desde RAWG. *@
 <section class="banner-principal mb-4">
     @if (juegosBanner.Any())
     {
         <div id="bannerJuegos" class="carousel slide" data-bs-ride="carousel">
+            @* Botones pequenos que indican y cambian la diapositiva activa del carrusel. *@
             <div class="carousel-indicators">
                 @for (var i = 0; i < juegosBanner.Count; i++)
                 {
@@ -35,6 +44,7 @@
                     <button type="button" data-bs-target="#bannerJuegos" data-bs-slide-to="@i" class="@indicadorClase" aria-current="@indicadorActual" aria-label="Juego @(i + 1)"></button>
                 }
             </div>
+            @* Imagenes y titulos de cada juego dentro del carrusel. *@
             <div class="carousel-inner">
                 @for (var i = 0; i < juegosBanner.Count; i++)
                 {
@@ -57,6 +67,7 @@
                     </div>
                 }
             </div>
+            @* Controles de Bootstrap para avanzar o retroceder en el carrusel. *@
             <button class="carousel-control-prev" type="button" data-bs-target="#bannerJuegos" data-bs-slide="prev">
                 <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                 <span class="visually-hidden">Anterior</span>
@@ -69,8 +80,11 @@
     }
 </section>
 
+@* Layout general de la pagina: filtros a la izquierda, contenido al centro y juegos a la derecha. *@
 <div class="home-layout">
+    @* Panel izquierdo con filtros de consolas y generos. *@
     <aside class="home-aside home-aside-left" aria-label="Listas de consolas y generos">
+        @* Lista de plataformas/consolas que viene de la API RAWG. *@
         <section id="consolas" class="aside-panel">
             <div class="aside-heading">
                 <span>Consolas</span>
@@ -79,6 +93,7 @@
             <div class="aside-list aside-list-scroll">
                 @foreach (var consola in Model.plataformas.results)
                 {
+                    @* Marca como activo el filtro de consola seleccionado. *@
                     var claseConsola = "aside-chip";
 
                     if (Model.plataformaId == consola.id)
@@ -94,6 +109,7 @@
             </div>
         </section>
 
+        @* Lista de generos que viene de la API RAWG. *@
         <section id="generos" class="aside-panel">
             <div class="aside-heading">
                 <span>Generos</span>
@@ -102,6 +118,7 @@
             <div class="aside-list aside-list-scroll">
                 @foreach (var genero in Model.generos.results)
                 {
+                    @* Marca como activo el filtro de genero seleccionado. *@
                     var claseGenero = "aside-chip";
 
                     if (Model.generoId == genero.id)
@@ -118,8 +135,10 @@
         </section>
     </aside>
 
+    @* Zona central con formulario de busqueda, resultados o destacados. *@
     <section class="home-main" aria-label="Contenido principal">
         <section id="buscar" class="search-panel">
+            @* Formulario GET: manda los filtros al metodo Index del controlador. *@
             <form asp-action="Index" method="get" class="search-form">
                 <div class="search-field">
                     <label for="nombreConsola">Consola</label>
@@ -138,6 +157,7 @@
                 </button>
             </form>
 
+            @* Si hay busqueda activa, muestra la lista filtrada por el controlador. *@
             @if (hayBusqueda)
             {
                 <div class="search-results">
@@ -149,8 +169,10 @@
                         <ul>
                             @foreach (var juego in Model.busqueda)
                             {
+                                @* Cada resultado enlaza a Details usando el id del juego. *@
                                 <li>
                                     <a class="result-card" asp-action="Details" asp-route-id="@juego.id">
+                                        @* Si el juego tiene imagen, se muestra; si no, aparece un placeholder. *@
                                         @if (!string.IsNullOrWhiteSpace(juego.background_image))
                                         {
                                             <img src="@juego.background_image" alt="@juego.name" />
@@ -173,6 +195,7 @@
             }
         </section>
 
+        @* Si no hay busqueda, se muestran juegos destacados en lugar de resultados. *@
         @if (!hayBusqueda && juegosDestacados.Any())
         {
             <section class="featured-games" aria-labelledby="juegosDestacadosTitulo">
@@ -182,6 +205,7 @@
                 <div class="featured-grid">
                     @foreach (var juego in juegosDestacados)
                     {
+                        @* Tarjeta de juego destacado que abre su ficha de detalle. *@
                         <a class="result-card" asp-action="Details" asp-route-id="@juego.id">
                             <img src="@juego.background_image" alt="@juego.name" />
                             <h3>@juego.name</h3>
@@ -192,6 +216,7 @@
         }
     </section>
 
+    @* Panel derecho con la lista general de juegos obtenidos desde RAWG. *@
     <aside class="home-aside home-aside-right" aria-label="Lista de juegos">
         <section id="juegos" class="aside-panel">
             <div class="aside-heading">
@@ -201,6 +226,7 @@
             <div class="aside-list aside-list-games">
                 @foreach (var game in Model.games.results)
                 {
+                    @* Cada nombre lleva al detalle del juego correspondiente. *@
                     if (game.name != null)
                     {
                         <a class="aside-chip" asp-action="Details" asp-route-id="@game.id">@game.name</a>

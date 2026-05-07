@@ -107,8 +107,8 @@ C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\.build-check\PF Entorn
 C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\.build-check\PF Entorn2.dll
 C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\.build-check\PF Entorn2.pdb
 C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\.build-check\Newtonsoft.Json.dll
-C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\obj\Debug\net9.0\compressed\sxitmxc464-mqsfiubwjd.gz
 C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\obj\Debug\net9.0\PF Entorn2.sourcelink.json
 C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\obj\Debug\net9.0\compressed\l8ppo8hlpz-5q9yj9zutl.gz
 C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\bin\Debug\net9.0\PF Entorn2.exe
 C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\obj\Debug\net9.0\compressed\iqe7w3rg2v-i1eo1ir3z2.gz
+C:\Users\angel\Desktop\PROYECTOS VSCODE\Entorn\PF Entorn2\obj\Debug\net9.0\compressed\sxitmxc464-0c07a6w2fn.gz

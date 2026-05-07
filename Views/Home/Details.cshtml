@@ -1,11 +1,15 @@
 @model GameDetailJuego
 @{
+    @* Titulo que se muestra en la pestana del navegador. *@
     ViewData["Title"] = Model.name;
+
+    @* Listas auxiliares para guardar solo los nombres que se van a mostrar en la ficha. *@
     var plataformas = new List<string>();
     var generos = new List<string>();
     var desarrolladores = new List<string>();
     var publishers = new List<string>();
 
+    @* Extrae las plataformas del modelo y evita nombres repetidos. *@
     if (Model.platforms != null)
     {
         foreach (var item in Model.platforms)
@@ -20,6 +24,7 @@
         }
     }
 
+    @* Extrae los generos del juego si la API los ha devuelto. *@
     if (Model.genres != null)
     {
         foreach (var genero in Model.genres)
@@ -31,6 +36,7 @@
         }
     }
 
+    @* Extrae los desarrolladores del juego si existen en la respuesta. *@
     if (Model.developers != null)
     {
         foreach (var developer in Model.developers)
@@ -42,6 +48,7 @@
         }
     }
 
+    @* Extrae los publishers o distribuidores del juego si existen en la respuesta. *@
     if (Model.publishers != null)
     {
         foreach (var publisher in Model.publishers)
@@ -53,20 +60,24 @@
         }
     }
 
+    @* Textos por defecto para datos que pueden venir vacios desde la API. *@
     var ratingTexto = "N/D";
     var metacriticTexto = "N/D";
     var tiempoMedioTexto = "N/D";
 
+    @* Si hay rating, se formatea con un decimal. *@
     if (Model.rating.HasValue)
     {
         ratingTexto = Model.rating.Value.ToString("0.0");
     }
 
+    @* Si hay puntuacion de Metacritic, se convierte a texto. *@
     if (Model.metacritic.HasValue)
     {
         metacriticTexto = Model.metacritic.Value.ToString();
     }
 
+    @* Si hay tiempo medio de juego, se muestra en horas. *@
     if (Model.playtime.HasValue)
     {
         tiempoMedioTexto = $"{Model.playtime.Value} h";
@@ -74,8 +85,10 @@
 }
 
 <article class="game-detail">
+    @* Enlace para volver a la pagina principal. *@
     <a class="detail-back" asp-action="Index">Volver al inicio</a>
 
+    @* Cabecera visual del detalle: imagen de fondo, nombre y fecha de lanzamiento. *@
     <section class="detail-hero">
         @if (!string.IsNullOrWhiteSpace(Model.background_image))
         {
@@ -91,13 +104,15 @@
         </div>
     </section>
 
+    @* Zona principal: sinopsis a la izquierda e informacion resumida a la derecha. *@
     <section class="detail-layout">
+        @* Muestra primero la descripcion traducida; si no existe, usa la original. *@
         <div class="detail-description">
             <h2>Sinopsis</h2>
             @if (!string.IsNullOrWhiteSpace(Model.description_es))
             {
                 <p>@Model.description_es</p>
-                <small>Traduccion automatica al espanol.</small>
+                <small>Traduccion automatica al español.</small>
             }
             else if (!string.IsNullOrWhiteSpace(Model.description_raw))
             {
@@ -109,7 +124,9 @@
             }
         </div>
 
+        @* Panel lateral con datos numericos y listas del juego. *@
         <aside class="detail-meta" aria-label="Informacion del juego">
+            @* Datos simples ya preparados arriba para evitar valores vacios. *@
             <div>
                 <span>Rating</span>
                 <strong>@ratingTexto</strong>
@@ -122,6 +139,7 @@
                 <span>Tiempo medio</span>
                 <strong>@tiempoMedioTexto</strong>
             </div>
+            @* Cada bloque se muestra solo si la lista tiene datos. *@
             @if (generos.Any())
             {
                 <div class="detail-chip-group">
@@ -152,6 +170,7 @@
             }
             @if (!string.IsNullOrWhiteSpace(Model.website))
             {
+                @* Enlace externo a la web oficial del juego, si RAWG la devuelve. *@
                 <a class="detail-link" href="@Model.website" target="_blank" rel="noopener noreferrer">Sitio oficial</a>
             }
         </aside>
